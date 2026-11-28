@@ -1,15 +1,11 @@
 package repository;
 import java.util.HashMap;
 import java.util.Scanner;
+import java.util.Map;
 import model.Student;
 public class StudentRepository{
     static HashMap<Integer,Student> students=new HashMap<>();
     static Scanner sc=new Scanner(System.in);
-    public void display_students(){
-        for (int i=0;i<students.size();i++){
-            students.get(i).display_student();
-        }
-    }
     public static void  create_student(){
         System.out.println("Enter Name:");
         String name=sc.nextLine();
@@ -70,4 +66,20 @@ public class StudentRepository{
         students.put(id,s);
         return ;
     }
+    public static void display_students(){
+        if (students.isEmpty()){
+            System.out.println("No students currently registered!");
+            return ;
+        }
+        for (Map.Entry<Integer,Student> set:students.entrySet()){
+            int id=set.getKey();
+            Student s=set.getValue();
+            System.out.println("Student id:"+id);
+            System.out.println("Name:"+s.get_name());
+            System.out.println("Last_Name"+s.get_last_name());
+            System.out.println("City:"+s.get_city());
+            System.out.println("Age"+s.get_age());
+            System.out.println("Grade:"+s.get_grade());
+        }
+    return ;}
 }
