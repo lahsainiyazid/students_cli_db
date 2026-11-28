@@ -40,5 +40,34 @@ public class StudentRepository{
         System.out.println("Student successfully removed!");
        return ;
     }
-
+    public void update_student(){
+        int global_id=Student.get_global_id();
+        System.out.println("Enter the id of the student you want to update");
+        int id=sc.nextInt();
+        sc.nextLine();
+        if (id<0||id>=global_id){
+            throw new IllegalArgumentException("Invalid id!");
+        }
+        System.out.println("Enter the name of the student:");
+        String name=sc.nextLine();
+        System.out.println("Enter the last name of the student:");
+        String last_name=sc.nextLine();
+        System.out.println("Enter the City of the student:");
+        String city=sc.nextLine();
+        System.out.println("Enter the age of the student:");
+        int age=sc.nextInt();
+        sc.nextLine();
+        if (age<=0||age>=100){
+            throw new IllegalArgumentException("Invalid age!");
+        }
+        System.out.println("Enter the grade of the student:");
+        double grade=sc.nextDouble();
+        sc.nextLine();
+        if (grade<0||grade>20){
+            throw new IllegalArgumentException("Invalid grade!");
+        }
+        Student s=new Student(name,last_name,city,age,grade);
+        students.put(id,s);
+        return ;
+    }
 }
