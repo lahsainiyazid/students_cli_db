@@ -1,0 +1,40 @@
+package model;
+public class Student{
+    static int id;
+    private String name;
+    private String last_name;
+    private String city;
+    private int age;
+    private double grade;
+    public Student(int id,String name,String last_name,String city,int age,double grade){
+        this.id=id;
+        this.name=name;
+        this.last_name=last_name;
+        this.city=city;
+        this.age=age;
+        this.grade=grade;
+    }
+    //Function setters:
+   public  void set_name(String name){
+        this.name=name;
+    }
+    public void set_last_name(String last_name){
+        this.last_name=last_name;
+    }
+   public void  set_city(String city){
+        this.city=city;
+    }
+public void  set_age(int age){
+        this.age=age;
+ }
+ public void set_grade(double grade){
+        this.grade=grade;
+ }
+ //Function getters:
+  public String  get_name(){
+        return this.name;
+  }
+  public static void  main (String []args){
+        System.out.println("Hello Student!");
+  }
+}
