@@ -46,7 +46,14 @@ public void  set_age(int age){
     public double get_grade(){
         return this.grade;
     }
-  public static void  main (String []args){
-        System.out.println("Hello Student!");
+  public void display_student(){
+        System.out.println("Name:"+this.name);
+        System.out.println("Last_Name:"+this.last_name);
+        System.out.println("City:"+this.city);
+        System.out.println("Age:"+this.age);
+        System.out.println("Grade"+this.grade);
+  }
+  public static void main(String[] args){
+        System.out.println("Working on Student cli!");
   }
 }
