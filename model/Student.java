@@ -1,18 +1,20 @@
 package model;
 public class Student{
-    static int id;
+    static int global_id;
+    private int id;
     private String name;
     private String last_name;
     private String city;
     private int age;
     private double grade;
-    public Student(int id,String name,String last_name,String city,int age,double grade){
-        this.id=id;
+    public Student(String name,String last_name,String city,int age,double grade){
+        this.id=global_id;
         this.name=name;
         this.last_name=last_name;
         this.city=city;
         this.age=age;
         this.grade=grade;
+        global_id++;
     }
     //Function setters:
    public  void set_name(String name){
@@ -47,6 +49,7 @@ public void  set_age(int age){
         return this.grade;
     }
   public void display_student(){
+        System.out.println("ID:"+this.id);
         System.out.println("Name:"+this.name);
         System.out.println("Last_Name:"+this.last_name);
         System.out.println("City:"+this.city);
