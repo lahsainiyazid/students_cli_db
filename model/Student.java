@@ -1,6 +1,8 @@
 package model;
+import java.util.Scanner;
 public class Student{
     static int global_id;
+    static  Scanner sc=new Scanner(System.in);
     private int id;
     private String name;
     private String last_name;
@@ -47,6 +49,22 @@ public void  set_age(int age){
     }
     public double get_grade(){
         return this.grade;
+    }
+    public static Student create_student(){
+        System.out.println("Enter Name:");
+        String name=sc.nextLine();
+        System.out.println("Enter last name:");
+        String last_name=sc.nextLine();
+        System.out.println("Enter city:");
+        String city=sc.nextLine();
+        System.out.println("Enter age:");
+        int age=sc.nextInt();
+        sc.nextLine();
+        System.out.println("Enter Grade!");
+        double grade=sc.nextDouble();
+        sc.nextLine();
+        Student s=new Student(name,last_name,city,age,grade);
+        return s;
     }
   public void display_student(){
         System.out.println("ID:"+this.id);
