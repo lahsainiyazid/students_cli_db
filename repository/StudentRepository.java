@@ -28,5 +28,17 @@ public class StudentRepository{
         int global_id=s.get_global_id();
         students.put(global_id,s);
     }
+    public void delete_student(){
+        int global_id=Student.get_global_id();
+        System.out.println("Enter the id of the student to delete!");
+        int id=sc.nextInt();
+        sc.nextLine();
+        if (id<0||id>=global_id){
+            throw new IllegalArgumentException("Invalid id!");
+        }
+        students.remove(id);
+        System.out.println("Student successfully removed!");
+       return ;
+    }
 
 }
