@@ -1,9 +1,9 @@
 package repository;
-import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Scanner;
 import model.Student;
 public class StudentRepository{
-    static ArrayList<Student> students=new ArrayList<>();
+    static HashMap<Integer,Student> students=new HashMap<>();
     static Scanner sc=new Scanner(System.in);
     public void display_students(){
         for (int i=0;i<students.size();i++){
@@ -23,7 +23,10 @@ public class StudentRepository{
         System.out.println("Enter Grade!");
         double grade=sc.nextDouble();
         sc.nextLine();
+
         Student s=new Student(name,last_name,city,age,grade);
-        students.add(s);
+        int global_id=s.get_global_id();
+        students.put(global_id,s);
     }
+
 }

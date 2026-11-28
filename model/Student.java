@@ -8,13 +8,15 @@ public class Student{
     private int age;
     private double grade;
     public Student(String name,String last_name,String city,int age,double grade){
-        this.id=global_id;
         this.name=name;
         this.last_name=last_name;
         this.city=city;
         this.age=age;
         this.grade=grade;
         global_id++;
+    }
+    public static int get_global_id(){
+        return global_id;
     }
     //Function setters:
    public  void set_name(String name){
