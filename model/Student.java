@@ -34,6 +34,18 @@ public void  set_age(int age){
   public String  get_name(){
         return this.name;
   }
+  public String get_last_name(){
+        return this.last_name;
+  }
+  public String get_city(){
+        return this.city;
+  }
+  public int get_age(){
+        return this.age;
+    }
+    public double get_grade(){
+        return this.grade;
+    }
   public static void  main (String []args){
         System.out.println("Hello Student!");
   }
