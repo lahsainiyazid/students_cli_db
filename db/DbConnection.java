@@ -71,7 +71,7 @@ public class DbConnection {
     }
 
     public static void InsertDb() {
-        String query = "Insert into students (student_id,name,last_name,city,age,grade) values (?,?,?,?,?,?)";
+        String query = "Insert into students (name,last_name,city,age,grade) values (?,?,?,?,?)";
         try (Connection conn = getConnection();
              PreparedStatement stmt = conn.prepareStatement(query);
              BufferedReader br = new BufferedReader(new FileReader("/home/yazid/java/db_students/data/students.csv"));) {
@@ -79,13 +79,12 @@ public class DbConnection {
             br.readLine();
             while ((line=br.readLine())!=null){
                 String []fields=line.split(",");
-                stmt.setInt(1,Integer.parseInt(fields[0]));
-                stmt.setString(2,fields[1]);
-                stmt.setString(3,fields[2]);
-                stmt.setString(4,fields[3]);
-                stmt.setInt(5,Integer.parseInt(fields[4]));
-                stmt.setDouble(6,Double.parseDouble(fields[5]));
-                stmt.executeUpdate();
+              stmt.setString(1,fields[0]);
+              stmt.setString(2,fields[1]);
+              stmt.setString(3,fields[2]);
+              stmt.setInt(4,Integer.parseInt(fields[3]));
+              stmt.setDouble(5,Double.parseDouble(fields[4]));
+              stmt.executeUpdate();
             }
             System.out.println("Successful insert!");
         } catch (SQLException e) {
