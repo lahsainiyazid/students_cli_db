@@ -69,7 +69,26 @@ public class DbConnection {
         catch (SQLException e) {
             System.out.println("Database error:"+e);
         }
-
+    }
+    public static void ReadStudent(){
+        String query= """
+                Select * from students where 
+                student_id=?;
+                """;
+        try(Connection conn=getConnection();
+        PreparedStatement stmt=conn.prepareStatement(query);
+        ResultSet rs=stmt.executeQuery();){
+            System.out.println("Enter the id of the student you want to look up");
+            int id=Integer.parseInt(sc.nextLine());
+            stmt.setInt(1,id);
+            if (rs.next()){System.out.println("Student retrieval successful!");
+        }
+            else{
+                System.out.println("Student is unavailable!");
+            }}
+        catch (SQLException e){
+            System.out.println("Database error"+e.getMessage());
+        }
     }
 
     public static void InsertDb() {
@@ -203,5 +222,33 @@ public static void UpdateAge(){
         catch (SQLException e){
             System.out.println("Database error: "+e.getMessage());
         }
+}
+public static void UpdateGrade(){
+        String query= """
+                UPDATE students 
+                set grade=?
+                where student_id=?;
+                """;
+        try(Connection conn=getConnection();
+        PreparedStatement stmt =conn.prepareStatement(query);){
+            System.out.println("Enter the id of student for which you want to update the grade!");
+            int id=Integer.parseInt(sc.nextLine());
+            System.out.println("Enter the new grade of the student");
+            double grade=Double.parseDouble(sc.nextLine());
+            stmt.setDouble(1,grade);
+            stmt.setInt(2,id);
+            int rows=stmt.executeUpdate();
+            if (rows==0){
+                System.out.println("No rows were affected!");
+            }
+            if (rows==1){
+                System.out.println("Student grade successfuly updated!");
+                System.out.println("Student updated"+id);
+                System.out.println("New Student grade"+grade);
+            }
+    }
+        catch (SQLException e){
+            System.out.println("Database error"+e.getMessage());
+    }
 }
 }
