@@ -3,6 +3,9 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.Statement;
 import java.sql.SQLException;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 public class DbConnection{
  public static Connection getConnection() throws SQLException{
      String url="jdbc:sqlite:students.db";
@@ -24,4 +27,13 @@ Statement stmt=conn.createStatement();){
 }
 System.out.println("Query successfuly executed!");
     }
+    public static void Insert()throws SQLException,IOException{
+     try (BufferedReader reader=new BufferedReader(
+             new FileReader("/home/yazid/java/db_students/data/students.csv"));){
+   String line;
+         while ((line=reader.readLine())!=null){
+         System.out.println(line);
+        }
+     System.out.println("END Of file!");
+    }}
 }
