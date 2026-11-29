@@ -76,12 +76,20 @@ public class DbConnection {
                 student_id=?;
                 """;
         try(Connection conn=getConnection();
-        PreparedStatement stmt=conn.prepareStatement(query);
-        ResultSet rs=stmt.executeQuery();){
+        PreparedStatement stmt=conn.prepareStatement(query);){
             System.out.println("Enter the id of the student you want to look up");
-            int id=Integer.parseInt(sc.nextLine());
-            stmt.setInt(1,id);
-            if (rs.next()){System.out.println("Student retrieval successful!");
+            int search_id=Integer.parseInt(sc.nextLine());
+            stmt.setInt(1,search_id);
+            ResultSet rs=stmt.executeQuery();
+            if (rs.next()){
+                int id=rs.getInt("student_id");
+                String name=rs.getString("last_name");
+                String last_name=rs.getString("name");
+                String city=rs.getString("city");
+                int age=rs.getInt("age");
+                double grade=rs.getDouble("grade");
+                System.out.println("id:"+id+"|name:"+name+"|last_name"+last_name+"|city:"+city+"|age:"+age+"|grade"+grade);
+                System.out.println("Student retrieval successful!");
         }
             else{
                 System.out.println("Student is unavailable!");
