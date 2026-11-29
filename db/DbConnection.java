@@ -94,4 +94,15 @@ public class DbConnection {
             System.out.println("File Reader error"+e.getMessage());
         }
     }
+    public static void delete_db(){
+        String query="DELETE * from students";
+        try (Connection conn=getConnection();
+        Statement stmt=conn.createStatement();
+        ResultSet rs=stmt.executeQuery(query)){
+            System.out.println("Db successfuly deleted!");
+        }
+        catch (SQLException e){
+            System.out.println("Database error:"+e);
+        }
+    }
 }
