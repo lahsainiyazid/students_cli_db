@@ -97,7 +97,7 @@ public class DbConnection {
         }
     }
     public static void UpdateStudentName(){
-        System.out.println("Enter the id of the student you want to update!");
+        System.out.println("Enter the id of the student for which you want to update the name");
         int id=Integer.parseInt(sc.nextLine());
         System.out.println("Enter the new student name");
         String name=sc.nextLine();
@@ -122,6 +122,31 @@ public class DbConnection {
             System.out.println("Database error"+e);
         }
     }
-
-
+public static void UpdateLastName() {
+    String query= """
+                update students set 
+                last_name=?
+                where student_id=?
+                """;
+    try (Connection conn=getConnection();
+    PreparedStatement stmt=conn.prepareStatement(query)) {
+        System.out.println("Enter the id of the student for which  you want to update the last_name!");
+        int id=Integer.parseInt(sc.nextLine());
+        System.out.println("Enter the new last_name:");
+        String new_last_name=sc.nextLine();
+        stmt.setString(1,new_last_name);
+        stmt.setInt(2,id);
+        int rows=stmt.executeUpdate();
+        if (rows == 0) {
+            System.out.println("No rows affected!");
+        }
+        if (rows==1){
+            System.out.println("Update successfuly executed!");
+            System.out.println("Student updated:"+id);
+            System.out.println("New LastName:"+new_last_name);
+        }
+    } catch (SQLException e) {
+        System.out.println("Database error" + e.getMessage());
+    }
+}
 }

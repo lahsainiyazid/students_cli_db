@@ -7,6 +7,7 @@ public class Main {
 
         System.out.println("Let's Update a student name  from our db!");
         DbConnection.UpdateStudentName();
+        DbConnection.UpdateLastName();
         DbConnection.ReadDb();
     }
 }
