@@ -58,7 +58,4 @@ public void  set_age(int age){
         System.out.println("Age:"+this.age);
         System.out.println("Grade"+this.grade);
   }
-  public static void main(String[] args){
-        System.out.println("Working on Student cli!");
-  }
 }
