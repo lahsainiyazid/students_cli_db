@@ -149,4 +149,32 @@ public static void UpdateLastName() {
         System.out.println("Database error" + e.getMessage());
     }
 }
+public static void UpdateCity(){
+        String query= """
+                update students 
+                set city=?
+                where student_id=?
+                """;
+        try (Connection conn=getConnection();
+        PreparedStatement stmt=conn.prepareStatement(query);){
+            System.out.println("Enter the id of the student for which you want to update the city:");
+            int id=Integer.parseInt(sc.nextLine());
+            System.out.println("Enter the new_city of the student:");
+            String new_city=sc.nextLine();
+            stmt.setString(1,new_city);
+            stmt.setInt(2,id);
+            int rows=stmt.executeUpdate();
+            if (rows==0){
+                System.out.println("No rows were updated!");
+            }
+            if (rows==1){
+                System.out.println("Student city successfuly updated");
+                System.out.println("Student updated:"+id);
+                System.out.println("New city:"+new_city);
+            }
+        }
+        catch(SQLException e){
+            System.out.println("Database error"+e.getMessage());
+        }
+}
 }
