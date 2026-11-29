@@ -5,7 +5,8 @@ import db.DbConnection;
 public class Main {
     public static void main(String[] args) {
 
-        System.out.println("Let's check rows from our db!");
+        System.out.println("Let's Update a student name  from our db!");
+        DbConnection.UpdateStudentName();
         DbConnection.ReadDb();
     }
 }

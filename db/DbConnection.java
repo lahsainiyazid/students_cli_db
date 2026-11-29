@@ -1,4 +1,5 @@
 package db;
+import java.util.Scanner;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.Statement;
@@ -9,6 +10,7 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 public class DbConnection {
+    static Scanner sc=new Scanner(System.in);
     public static Connection getConnection() throws SQLException {
         String url = "jdbc:sqlite:students.db";
         Connection conn = DriverManager.getConnection(url);
@@ -94,15 +96,32 @@ public class DbConnection {
             System.out.println("File Reader error"+e.getMessage());
         }
     }
-    public static void delete_db(){
-        String query="DELETE * from students";
+    public static void UpdateStudentName(){
+        System.out.println("Enter the id of the student you want to update!");
+        int id=Integer.parseInt(sc.nextLine());
+        System.out.println("Enter the new student name");
+        String name=sc.nextLine();
+        String query="""
+              UPDATE students 
+              set name=?
+              where student_id=?
+              """;
         try (Connection conn=getConnection();
-        Statement stmt=conn.createStatement();
-        ResultSet rs=stmt.executeQuery(query)){
-            System.out.println("Db successfuly deleted!");
+        PreparedStatement stmt=conn.prepareStatement(query);){
+            stmt.setString(1,name);
+            stmt.setInt(2,id);
+            int rows=stmt.executeUpdate();
+            if (rows==0){
+                System.out.println("No rows affected!");
+            }
+            if (rows==1){
+                System.out.println("Student successfuly updated!");
+            }
         }
         catch (SQLException e){
-            System.out.println("Database error:"+e);
+            System.out.println("Database error"+e);
         }
     }
+
+
 }
