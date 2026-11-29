@@ -123,6 +123,37 @@ public class DbConnection {
             System.out.println("File Reader error"+e.getMessage());
         }
     }
+    public static void InsertStudent(){
+        String query="Insert into students (name,last_name,city,age,grade) values (?,?,?,?,?)";
+        try (Connection conn=getConnection();
+        PreparedStatement stmt=conn.prepareStatement(query)){
+            System.out.println("Enter the  name of the student!;");
+            String name=sc.nextLine();
+            System.out.println("Enter the Last Name of the student:");
+            String last_name=sc.nextLine();
+            System.out.println("Enter the city of the student:");
+            String city=sc.nextLine();
+            System.out.println("Enter the age of the student:");
+            int age=Integer.parseInt(sc.nextLine());
+            System.out.println("Enter the grade of the student:");
+            double grade=Double.parseDouble(sc.nextLine());
+            stmt.setString(1,name);
+            stmt.setString(2,last_name);
+            stmt.setString(3,city);
+            stmt.setInt(4,age);
+            stmt.setDouble(5,grade);
+            int rows=stmt.executeUpdate();
+            if (rows==0){
+                System.out.println("No student was inserted!");
+            }
+            if (rows==1) {
+                System.out.println("Student successfuly inserted!");
+            }
+        }
+        catch (SQLException e){
+            System.out.println("Database Error"+e.getMessage());
+        }
+    }
     public static void UpdateName(){
         System.out.println("Enter the id of the student for which you want to update the name");
         int id=Integer.parseInt(sc.nextLine());
@@ -259,4 +290,5 @@ public static void UpdateGrade(){
             System.out.println("Database error"+e.getMessage());
     }
 }
+
 }

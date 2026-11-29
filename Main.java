@@ -17,6 +17,7 @@ public class Main {
             System.out.println("5->Update City:");
             System.out.println("6->Update Age:");
             System.out.println("7->Update Grade:");
+            System.out.println("8->Insert Student");
             System.out.println("100->Quit!");
             System.out.println("Enter your choice!");
             choice=Integer.parseInt(sc.nextLine());
@@ -40,6 +41,8 @@ public class Main {
                     break;
                 case 7:
                     DbConnection.UpdateGrade();
+                case 8:
+                    DbConnection.InsertStudent();
                 case 100:
                     System.out.println("Goodbye!");
                     break;
