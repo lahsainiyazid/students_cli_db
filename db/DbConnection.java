@@ -290,5 +290,25 @@ public static void UpdateGrade(){
             System.out.println("Database error"+e.getMessage());
     }
 }
-
+public static void DeleteStudent(){
+        String query= """
+                DELETE  from students 
+                where student_id=?;
+                """;
+        try (Connection conn=getConnection();
+        PreparedStatement stmt=conn.prepareStatement(query)){
+            System.out.println("Enter the id of the student you want to delete:");
+            int id=Integer.parseInt(sc.nextLine());
+            stmt.setInt(1,id);
+            int rows=stmt.executeUpdate();
+            if (rows==0){
+                System.out.println("No student was deleted!");}
+            if (rows==1){
+                System.out.println("Student with id"+" "+id+" "+"was deleted!");
+            }
+        }
+        catch (SQLException e){
+            System.out.println("Database error"+e.getMessage());
+        }
+}
 }
