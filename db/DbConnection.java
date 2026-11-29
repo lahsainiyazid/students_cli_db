@@ -96,7 +96,7 @@ public class DbConnection {
             System.out.println("File Reader error"+e.getMessage());
         }
     }
-    public static void UpdateStudentName(){
+    public static void UpdateName(){
         System.out.println("Enter the id of the student for which you want to update the name");
         int id=Integer.parseInt(sc.nextLine());
         System.out.println("Enter the new student name");
@@ -175,6 +175,33 @@ public static void UpdateCity(){
         }
         catch(SQLException e){
             System.out.println("Database error"+e.getMessage());
+        }
+}
+public static void UpdateAge(){
+        String query= """
+                UPDATE STUDENTS 
+                SET age=?
+                WHERE student_id=?
+                """;
+        try (Connection conn=getConnection();
+        PreparedStatement stmt=conn.prepareStatement(query)){
+            System.out.println("Enter the id of the student for which you want to update the age!");
+            int id=Integer.parseInt(sc.nextLine());
+            System.out.println("Enter the new age of the student:");
+            int age=Integer.parseInt(sc.nextLine());
+            stmt.setInt(1,age);
+            stmt.setInt(2,id);
+            int rows=stmt.executeUpdate();
+            if (rows==0){
+                System.out.println("No rows were affected!");
+            }
+            if (rows==1){
+                System.out.println("Student age successfuly updated!");
+                System.out.println("Student id:"+id);
+                System.out.println("Student new age:"+age);           }
+        }
+        catch (SQLException e){
+            System.out.println("Database error: "+e.getMessage());
         }
 }
 }
